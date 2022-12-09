@@ -59,4 +59,16 @@
     User inspects how the back-end communicates with the client and tries to deduct some weak-points from this
     Since communication is important with back-end on the app, some of the logic can be deducted based on front-end.
 
-### 
+### Setting up tools
+
+#### Drozer
+
+#### MiTM
+
+### Vulnerability walk-through
+
+#### SQL Injection
+
+#### Insecure data storage
+
+#### 
