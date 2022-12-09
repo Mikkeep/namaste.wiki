@@ -19,6 +19,7 @@
   200 it means that the post request was successful and the activity changes back to LoginActivity
   else it shows the user an error msg.
   "Cancel" button simply changes the activity back to LoginActivity.
+
 ```
 
 ### MainActivity
@@ -33,6 +34,7 @@
   
   Sidepanel has options "Order", "About", "LogOut", "Dark mode", "Account", each of which
   will change the current activity to the corresponding <name>Activity.
+
 ```
 
 ### RestaurantActivity
@@ -71,4 +73,9 @@
     -Restaurant names
     -Restaurant descriptions
     -Restaurant products
+  Sends a JSON to backend in format
+  {
+    "username": <user_input>,
+    "password: <user_input>
+  }
 ```
