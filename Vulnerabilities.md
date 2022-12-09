@@ -1,1 +1,1 @@
-Information of different vulnerabilities and how to set them up.
+Information of different vulnerabilities.
