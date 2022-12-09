@@ -1,5 +1,3 @@
-## Frontend documentation
-
 ## Classes and their functionalities
 
 ### LoginActivity
