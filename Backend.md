@@ -14,7 +14,7 @@ This will run the Docker compose file to build and setup the container automatic
 
 ### Environment setup without Docker
 
-Run these commands from the directory root folder.
+Run these commands from the backend directory root folder.
 
 ### Installation
 
