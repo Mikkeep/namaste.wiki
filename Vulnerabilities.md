@@ -175,50 +175,7 @@ https://ibotpeaches.github.io/Apktool/install/
 
 #### Drozer
 
-****
-
 #### MiTM
-
-In this project we managed to demonstrate MiTM with the use of mitmproxy. Mitmproxy is a free and open source interactive HTTPS proxy. In this project all traffic can be monitored when tls is not enabled but when enabled mitm is much harder to demonstrate and we can only monitor order-requests.  
-
-First you should have mitmproxy installed. We are using also more tips from mitmproxy's docs.
-Install mitmproxy from here: https://mitmproxy.org
-
-##### WITHOUT TLS
-
-On this demonstration you should start the backend server manually. There are instructions for server start without Docker here: https://github.com/Mikkeep/namaste/wiki/Backend#environment-setup-without-docker
-
-First we should start mitmproxy-server. We can use mitmproxy's mitmweb-command that opens up a web-client where you can see the traffic coming from the given address.
-
-```shell
-$ mitmweb
-```
-
-This opens the client and we are now listening traffic from 127.0.0.1:8080
-
-Run the emulator from the android studio as external. Link for instructions: https://developer.android.com/studio/run/emulator-commandline
-We start the emulator via terminal so we can also set the http-proxy to same address as the listening address.
-
-You can check your android devices with the following command:
-```shell
-$ ./emulator -list-avds
-```
-This should list your devices.
-
-When you have selected your device use the following command to start it. Switch @Pixel_3a_API_30_arm64-v8a with your device @{device}. I suggest that you use the same device and you can create it in Android Studio.
-
-```shell
-$ cd /Users/{user}/Library/Android/sdk/emulator
-$ ./emulator @Pixel_3a_API_30_arm64-v8a -http-proxy 127.0.0.1:8080
-```
-
-Now when we start using our app in the emulator we can see the traffic between the server and app.
-
-##### WITH TLS
-
-With tls enabled you should start the server with Docker and the instructions are found here: https://github.com/Mikkeep/namaste/wiki/Backend#docker-usage
-
-****
 
 ### Vulnerability walk-through
 
@@ -226,4 +183,100 @@ With tls enabled you should start the server with Docker and the instructions ar
 
 #### Insecure data storage
 
-#### 
+#### Frida Root & Emulator detection evasion
+
+To evade the start up checks, we can start the app from Frida to control the program flow. This way it is possible to alter the return values of functions by modifying them at runtime. To get knowledge of what we are supposed to do, it is advisable to first de compile the .apk file to gain understanding of the inner workings of the checks. So lets start with that first.
+
+##### De compiling the .apk file
+
+To de compile the file first we copy the apk to a new folder. And change the extension to .zip from .apk. There should now be accessible .dex files after extracting the .zip file.
+
+Download the tool dex2jar (guide in the tool setup section) to the same folder as the extracted files.
+
+Open classes.dex files with dex2-jar with command:
+```shell
+./d2j-dex2jar.sh classes.dex
+``` 
+Repeat for every classes file and then you will have jar code files as a result.
+Now open jd-gui with (your version might differ):
+```shell
+java -jar jd-gui-1.6.6.jar
+``` 
+##### Frida exploit
+
+Now we can take a look at the source code of the application and see what we need to do to gain access to the application with rooted or emulated device.
+
+From here we can see that the login activity has a function which checks if the device is rooted. This function checks some super user files and folders, which are not present if the device has not been rooted.
+This is our first priority since it is the first function being executed as a check before continuing the other stuff.
+
+The other check after this is the emulator check. This check consists of two parts:
+
+- If the hardware acceleration is turned on from the AndroidManifest.xml 
+- If the device has something which marks it as an emulator
+
+If the hardware acceleration is turned on from the manifest, we execute this check. This is one way of disabling this check, along the frida server option, which we utilize with root detection check bypass. AndroidManifest.xml changing will be guided in the next section.
+
+Now that we have the source code, we can start developing the frida JavaScript file, which modifies the runtime environment, allowing us to bypass the root check return values with passing in our own values.
+
+```js
+console.log("Inspecting rootPhone function");
+setTimeout(function() {
+  Java.perform(function () {
+    // Use the correct class = package + classname
+    var System = Java.use("com.example.namaste.LoginActivity");
+    // Set custom implementation for the function to be overwritten
+    System.rootPhone.implementation = function () {
+      var ret = this.rootPhone();
+      // Log the original value of the functions return value
+      console.log("Value of original rootPhone function is: '" + ret + "'");
+      // Changed value
+      var custom_ret = false;
+      console.log("Setting return value to: '" + custom_ret + "'");
+      // Change the return value
+      return custom_ret;
+    }
+  })
+}, 10);
+``` 
+We can access the emulator check in a similar fashion, but with different class and function being used:
+```js
+setTimeout(function() {
+  console.log("Inspecting inEmulator");
+  Java.perform(function () {
+    // Use the correct class = package + classname
+    var System = Java.use("com.example.namaste.EmulatorDetection");
+    // Set custom implementation for the function to be overwritten
+    System.inEmulator.implementation = function () {
+      var ret = this.inEmulator();
+      // Log the original value of the functions return value
+      console.log("Value of original inEmulator function is: '" + ret + "'");
+      // Changed value
+      var custom_ret = false;
+      console.log("Setting return value to: '" + custom_ret + "'");
+      // Change the return value
+      return custom_ret;
+    }
+  })
+}, 10);
+```
+When these files are run with Frida during the application startup, we can access the app, regardless of the functions being called. This can be done, by having the frida-server running within the Android device. This is also explained in the setup section as well.
+To start the frida-server download it from the address specified in the setup and place it to the Android device using adb ```adb push frida-server /data/local/tmp ```.
+
+It then needs proper executable rights with ``` adb shell chmod 777 /data/local/tmp/frida-server ```.
+After this it can be run from the /data/local/tmp with ``` ./frida-server ```
+
+To run frida locally on computer, issue command:
+
+```shell
+frida -U -f com.example.namaste -l rootcheck_bypass.js -l emulator_bypass.js
+```
+The -U flag tells frida to use USB device as the destination, and we currently have only one device present. If multiple, one might have to use name of the device instead.
+Then we use the package name, which we want to spawn within the Android device. This name must be known, but luckily for us, we can check it from the source code we got earlier.
+After this is the scripts we use. These can depend on how many are used, for example we only need to use one, if we only want to bypass the root check. This could be because of the AndroidManifest.xml change, when the emulator check is not activated. Anyway, multiple can be used.
+Now we can use the application since we have defeated the checks.
+
+#### AndroidManifest.xml altering
+
+We can alter the AndroidManifest.xml file, by dissecting the original .apk file and changing the contents of the manifest. Then just repackage the apk and re-sign it before installing it on our device.
+
+This can be done with multiple tools. The easiest we found was a plugin for Vs-code called: APKLab. With this plugin, one can easily disassemble apk file, make needed changes and re compile the file to an apk.
