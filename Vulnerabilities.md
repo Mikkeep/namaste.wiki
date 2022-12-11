@@ -139,6 +139,40 @@ Now the Frida server is running on the Android device and frida-tools can be use
 NOTE:
 Frida server has to be restarted between boots of the emulator/device.
 
+****
+
+#### dex2jar
+
+Download the jar file from releases:
+
+https://github.com/pxb1988/dex2jar/releases
+
+Instructions of running the application are listed on the repository:
+https://github.com/pxb1988/dex2jar
+
+****
+
+#### JD-GUI
+
+Download the release from:
+
+https://github.com/java-decompiler/jd-gui/releases
+
+Instructions on how to run the de compiler are on the Github page:
+https://github.com/java-decompiler/jd-gui
+
+****
+
+#### apktool
+
+On Linux apktool can be installed with:
+
+```shell
+apt install apktool
+``` 
+For instructions how to install the tool on other systems follow:
+https://ibotpeaches.github.io/Apktool/install/
+
 #### Drozer
 
 #### MiTM
