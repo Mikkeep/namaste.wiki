@@ -173,6 +173,25 @@ apt install apktool
 For instructions how to install the tool on other systems follow:
 https://ibotpeaches.github.io/Apktool/install/
 
+#### jadx
+
+Download the latest release from Github:
+https://github.com/skylot/jadx/releases
+
+And unzip the folder to wanted location.
+Use jadx script inside /bin folder in the extracted directory.
+
+#### uber-apk-signer
+
+Download the latest release from Github:
+https://github.com/patrickfav/uber-apk-signer/releases
+
+Use the java file with:
+
+```shell
+java -jar uber-apk-signer.jar --apks /path/to/apks
+``` 
+
 #### Drozer
 
 ****
@@ -341,3 +360,65 @@ Now we can use the application since we have defeated the checks.
 We can alter the AndroidManifest.xml file, by dissecting the original .apk file and changing the contents of the manifest. Then just repackage the apk and re-sign it before installing it on our device.
 
 This can be done with multiple tools. The easiest we found was a plugin for Vs-code called: APKLab. With this plugin, one can easily disassemble apk file, make needed changes and re compile the file to an apk.
+With the plugin the process is simple:
+Open the VS Code application and press ```ctrl``` + ```shift``` + ```p``` to open command palette and select APKLab: Open APK.
+
+![openapk_apklabs](https://user-images.githubusercontent.com/55876791/206925081-71386627-33d5-4e66-ab6c-b6383e7f7255.png)
+
+
+Select the following options:
+
+--only-main-classes & decompile_java
+
+![apklabs_options_decompile](https://user-images.githubusercontent.com/55876791/206925123-9bc02447-d2e7-4c26-8073-d844d972f497.png)
+
+Now we can view and edit the AndroidManifest.xml file before recompiling it to apk again.
+
+![androidmanifest_edit](https://user-images.githubusercontent.com/55876791/206925195-77cdb77b-a8e4-48ea-8909-0d9da16e9635.png)
+
+After modifying the ``` android:hardwareAccelerated="true" ``` to ``` android:hardwareAccelerated="false" ``` we can recompile the apk and sign it so we can install it back to the device.
+Right click the apktool.yml file and select APKLAB: Rebuild the APK.
+
+Use the default options:
+
+--use-aapt2
+
+![apkrecompile_options](https://user-images.githubusercontent.com/55876791/206925381-2217a7b3-93d7-45ff-8300-8336cee7bf2b.png)
+
+The plugin will recompile the apk and sign it automatically, so we can go on and install the apk file to our Android device and not have to deal with the emulator check.
+
+The process can also be done with apktool, jadx and jarsigner. This is what the plugin uses as well, only automated solution. The process is the same, using apktool to decompile the apk file:
+
+```shell
+apktool d app-debug.apk -o output --only-main-classes
+```
+Then decompile the apk file to the output as well:
+
+```shell
+./bin/jadx -r -q -v -ds output/ app-debug.apk
+```
+Make the needed changes to the Android Manifest in this part.
+And the recompile the apk file.
+
+```shell
+apktool b output --use-aapt2
+```
+
+```shell
+java -jar uber-apk-signer-1.2.1.jar -a output/dist/app-debug.apk --allowResign --overwrite
+```
+
+Now we have successfully recompiled and resigned the apk file and can insert it back to the Android device.
+It may be necessary to uninstall the old application from the phone, since the signature has changed. This may trigger an error from the mobile phone. Deleting the old application should solve this problem.
+
+This can be done with adb:
+
+```shell
+adb uninstall <package_name>
+```
+Then installing the new apk file to the device (if drag and drop install is not supported)
+
+```shell
+adb install <file.apk>
+```
+
