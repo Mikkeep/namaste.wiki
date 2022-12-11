@@ -175,7 +175,68 @@ https://ibotpeaches.github.io/Apktool/install/
 
 #### Drozer
 
+****
+
 #### MiTM
+
+In this project we managed to demonstrate MiTM with the use of mitmproxy. Mitmproxy is a free and open source interactive HTTPS proxy. In this project all traffic can be monitored when tls is not enabled but when enabled mitm is much harder to demonstrate and we can only monitor order-requests.  
+
+First you should have mitmproxy installed. We are using also more tips from mitmproxy's docs.
+Install mitmproxy from here: https://mitmproxy.org
+
+##### WITHOUT TLS
+
+On this demonstration you should start the backend server manually. There are instructions for server start without Docker here: https://github.com/Mikkeep/namaste/wiki/Backend#environment-setup-without-docker
+
+First we should start mitmproxy-server. We can use mitmproxy's mitmweb-command that opens up a web-client where you can see the traffic coming from the given address.
+
+```shell
+$ mitmweb
+```
+
+This opens the client and we are now listening traffic from 127.0.0.1:8080
+
+Run the emulator from the android studio as external. Link for instructions: https://developer.android.com/studio/run/emulator-commandline
+We start the emulator via terminal so we can also set the http-proxy to same address as the listening address.
+
+You can check your android devices with the following command:
+```shell
+$ ./emulator -list-avds
+```
+This should list your devices.
+
+When you have selected your device use the following command to start it. Switch @Pixel_3a_API_30_arm64-v8a with your device @{device}. I suggest that you use the same device and you can create it in Android Studio.
+
+```shell
+$ cd /Users/{user}/Library/Android/sdk/emulator
+$ ./emulator @Pixel_3a_API_30_arm64-v8a -http-proxy 127.0.0.1:8080
+```
+
+Now when we start using our app in the emulator we can see the traffic between the server and app.
+
+##### WITH TLS
+
+With tls enabled you should start the server with Docker and the instructions are found here: https://github.com/Mikkeep/namaste/wiki/Backend#docker-usage
+
+Now this is a bit tricky. First we need to install mitm certificate to our android-device. We need to start our mitmproxy server with ssl-insecure option:
+
+```shell
+$ mitmweb --ssl-insecure
+```
+Then we need to be very precise to follow these instructions so we can install mitm-cert to the device. The best way is to follow the instructions in the link: https://docs.mitmproxy.org/stable/howto-install-system-trusted-ca-android/
+
+When this is done we can start our device. Remember to start the device with writable-system option.
+```shell
+$ cd /Users/{user}/Library/Android/sdk/emulator
+$ ./emulator @Pixel_3a_API_30_arm64-v8a -writable-system
+```
+
+Now we can start the app in the device and after login and only after login you can put the proxy back on the device.
+You press the "three dots" on the right side of emulator window. Then you go to settings-->proxy. There we put manual proxy configuration and add hostname as 127.0.0.1 and port as 8080. After this you should see traffic on the mitmweb-client when you add orders. If you try to do something else on the app when the proxy is on. The app probably freezes so you need to put it back off to use the app normally.
+
+This demonstration was quite troublesome so if you manage to get the whole app to work with proxy and tls on, I salute you.
+
+**** 
 
 ### Vulnerability walk-through
 
