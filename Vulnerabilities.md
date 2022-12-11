@@ -175,7 +175,50 @@ https://ibotpeaches.github.io/Apktool/install/
 
 #### Drozer
 
+****
+
 #### MiTM
+
+In this project we managed to demonstrate MiTM with the use of mitmproxy. Mitmproxy is a free and open source interactive HTTPS proxy. In this project all traffic can be monitored when tls is not enabled but when enabled mitm is much harder to demonstrate and we can only monitor order-requests.  
+
+First you should have mitmproxy installed. We are using also more tips from mitmproxy's docs.
+Install mitmproxy from here: https://mitmproxy.org
+
+##### WITHOUT TLS
+
+On this demonstration you should start the backend server manually. There are instructions for server start without Docker here: https://github.com/Mikkeep/namaste/wiki/Backend#environment-setup-without-docker
+
+First we should start mitmproxy-server. We can use mitmproxy's mitmweb-command that opens up a web-client where you can see the traffic coming from the given address.
+
+```shell
+$ mitmweb
+```
+
+This opens the client and we are now listening traffic from 127.0.0.1:8080
+
+Run the emulator from the android studio as external. Link for instructions: https://developer.android.com/studio/run/emulator-commandline
+We start the emulator via terminal so we can also set the http-proxy to same address as the listening address.
+
+You can check your android devices with the following command:
+```shell
+$ ./emulator -list-avds
+```
+This should list your devices.
+
+When you have selected your device use the following command to start it. Switch @Pixel_3a_API_30_arm64-v8a with your device @{device}. I suggest that you use the same device and you can create it in Android Studio.
+
+```shell
+$ cd /Users/{user}/Library/Android/sdk/emulator
+$ ./emulator @Pixel_3a_API_30_arm64-v8a -http-proxy 127.0.0.1:8080
+```
+
+Now when we start using our app in the emulator we can see the traffic between the server and app.
+
+##### WITH TLS
+
+With tls enabled you should start the server with Docker and the instructions are found here: https://github.com/Mikkeep/namaste/wiki/Backend#docker-usage
+
+****
 
 ### Vulnerability walk-through
 
