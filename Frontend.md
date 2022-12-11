@@ -1,4 +1,6 @@
 ## Classes and their functionalities
+This section covers all the frontend classes that the application contains and how
+they are used.
 
 ### LoginActivity
 ```
