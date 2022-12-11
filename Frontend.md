@@ -40,7 +40,24 @@
   Gets the restaurant items information from MainActivity and uses these to create buttons
   for each item that the restaurant has.
 
-  Clicking on one of the buttons sends a POST request to /api/restaurants/order/.
+  Clicking on one of the buttons sends a POST request to /api/restaurants/orders in addition to this
+  the user's session ID is saved to external memory on the device and can be changed from there to
+  search for orders from other users or use the admin id to find all orders.
+  
+  The post request contains a JSON in format:
+  {
+    "rest_id": <restaurant_id>,
+    "item_id": <item_id> (currently always 1 because there is only 1 item per restaurant),
+    "amount": <amount> (currently 1 because you can only send one order at a time),
+    "description": "Oulu"
+  }
+```
+
+### OrderActivity
+```
+   Uses the sessionID provided in the external memory that was saved in the previous activity.
+   Posts this into /api/restaurant/order/history to get order informations and credit card
+   details from all the orders that the said sessionID has made.
 ```
 
 ### OkHttpPostRequest
