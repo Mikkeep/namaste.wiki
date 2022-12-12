@@ -99,7 +99,7 @@ they are used.
 
 ### EmulatorDetection
 ```
-
+   Checks whether the device using the application is a generic emulator or not.
 ```
 
 ### AdminActivity
@@ -113,6 +113,6 @@ they are used.
 ### AccountActivity
 
 ```
-
+   Currently just a placeholder activity that contains the username of the current users.
 ```
 
