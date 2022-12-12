@@ -96,3 +96,23 @@ they are used.
     "password: <user_input>
   }
 ```
+
+### EmulatorDetection
+```
+
+```
+
+### AdminActivity
+```
+   This is a hidden activity that the user can only access if he has admin rights.
+   In addition to this he also needs to know a hidden password that can be found
+   from the source code. This tab shows all the registered usernames and their
+   isAdmin statuses.
+```
+
+### AccountActivity
+
+```
+
+```
+
