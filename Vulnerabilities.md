@@ -11,7 +11,13 @@
 ```
 2.  Insecure Data Storage:
 
-    Orders being placed within the app, along the Credit Card numbers
+    When the user completes an order the sessionId is saved to external storage that can be manipulated
+    with simple text editors, this allows a malicious user to gain access to not only orders he has made
+    but all the orders ever completed.
+
+    The order data contains all the information regarding the order i.e. restaurant name, amount, item,
+    description and also credit card information.
+
     Possible vulnerability within the local downloaded PDF for Terms & Services, when file has been tampered
 ```
 
