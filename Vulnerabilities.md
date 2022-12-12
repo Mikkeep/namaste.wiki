@@ -267,7 +267,16 @@ This demonstration was quite troublesome so if you manage to get the whole app t
 
 #### SQL Injection
 
+Since there is no checking for special characters in the backend, users that know SQL injection can bypass the login by just logging in with an if statement that is always true and using the SQL comment sign --- to bypass rest of the query. For example they could get login access with username: ' or 1=1--- and password: asd.
+
 #### Insecure data storage
+
+The order information is being saved locally on the external memory of the device, this means that anyone and any program can easily tamper with this file. The file can be found following the next steps:
+1. Open the "files" application
+2. From the burger menu located on top left open sdk_gphone64_x86_64 (or something equivelant, it should be the 2nd last option.
+3. Select Documents
+4. You should now see files such as license.pdf and orders.txt, orders.txt is the file that contains the information that can be tampered to see more information than the user should be able to.
+
 
 #### Frida Root & Emulator detection evasion
 
