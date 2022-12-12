@@ -241,6 +241,8 @@ Now when we start using our app in the emulator we can see the traffic between t
 
 ##### WITH TLS
 
+DISCLAIMER: PREPARE TO GOOGLE UP AND HAVE POTENTIAL ISSUES
+
 With tls enabled you should start the server with Docker and the instructions are found here: https://github.com/Mikkeep/namaste/wiki/Backend#docker-usage
 
 Now this is a bit tricky. First we need to install mitm certificate to our android-device. We need to start our mitmproxy server with ssl-insecure option:
