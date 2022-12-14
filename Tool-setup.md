@@ -1,5 +1,26 @@
 # Setting up tools
 
+
+## AVD creation in Android Studio
+
+```
+If you don't know how to create an android virtual device, here is a simple tutorial to create an avd that we used in this project.
+
+1. First you should open this project with Android Studio. Then you should open the device manager that is located on the right side of the Android Studio window. 
+
+2. Now you should see a list of virtual devices if there are any. If you want to create one you need to press create a device button in the device manager.
+
+2. Then you need to select the phone. Choose Pixel 3a XL. Notice to choose version without Google play store.
+
+3. After choosing the phone and pressing next you should choose the release. Choose release named "R" which has "API level of 30", and runs "Android 11.0".
+
+4. After this you click next and you are in summary window. You can change the name if you want to. 
+
+5. Then click finish and you have a new Android virtual device. You probably need to download these used images so prepare to have 10+ GB on your device. 
+```
+
+****
+
 ## Frida
 
 Frida requires rooted device for easy functionality. Our test included emulator from Genymotion, which was rooted already. Instructions for rooting are in Frida's quick start Android page:
