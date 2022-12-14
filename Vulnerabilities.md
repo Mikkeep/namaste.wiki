@@ -251,3 +251,10 @@ Then installing the new apk file to the device (if drag and drop install is not 
 adb install <file.apk>
 ```
 
+### Drozer
+
+[Drozer](https://github.com/WithSecureLabs/drozer) is a tool formerly delevoped by F-Secure, that can be used for pentesting vulnerable android application. Drozer manipulates the activities that are inside the Android application. This can be used to bypass different checks or access methods that should not be accessed yet.
+
+Drozer requires both android debug bridge and have a test device that is running the [Drozer agent](https://github.com/WithSecureLabs/drozer-agent). Connect the agent to the drozer server (remember to check your port forwarding) and then open the application.
+
+After that you can use the drozer commands to see all the available options and scanning types you have. If the application has vulnerable activities, you can use them here.
