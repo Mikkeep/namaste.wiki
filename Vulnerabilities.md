@@ -1,6 +1,4 @@
-## Information of different vulnerabilities.
-
-### OWASP top 10 mobile vulnerabilities and common ground with our application:
+# OWASP top 10 mobile vulnerabilities and common ground with our application:
 
 ```
 1. Improper Platform Usage:
