@@ -1,3 +1,22 @@
+# Setting up the development environment:
+```
+1. Download android studio from https://developer.android.com/studio
+(general guidelines: https://developer.android.com/studio/install)
+
+2. Create an Android device emulator in "create device" located on
+device manager tab on the right side of the Android studio.
+Recommended: Pixel 3a API33
+
+3. Clone the github repository and open the frontend folder from
+Android Studio -> file -> Open
+
+4. Select the app from the toolbar and launch it by clicking the Run 'app'
+or default shitf+F10 shortcut.
+
+
+```
+
+
 # OWASP top 10 mobile vulnerabilities and common ground with our application:
 
 ```
