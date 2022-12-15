@@ -77,7 +77,7 @@
 
 
 
-### Vulnerability walk-through
+# Vulnerability walk-through
 
 #### SQL Injection
 
