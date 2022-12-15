@@ -77,11 +77,13 @@
 
 # Vulnerability walk-through
 
-#### SQL Injection
+### SQL Injection
 
 Since there is no checking for special characters in the backend, users that know SQL injection can bypass the login by just logging in with an if statement that is always true and using the SQL comment sign --- to bypass rest of the query. For example they could get login access with username: ' or 1=1--- and password: asd.
 
-#### Insecure data storage
+****
+
+### Insecure data storage
 
 The order information is being saved locally on the external memory of the device, this means that anyone and any program can easily tamper with this file. The file can be found following the next steps:
 1. Open the "files" application
@@ -89,12 +91,13 @@ The order information is being saved locally on the external memory of the devic
 3. Select Documents
 4. You should now see files such as license.pdf and orders.txt, orders.txt is the file that contains the information that can be tampered to see more information than the user should be able to.
 
+****
 
-#### Frida Root & Emulator detection evasion
+### Frida Root & Emulator detection evasion
 
 To evade the start up checks, we can start the app from Frida to control the program flow. This way it is possible to alter the return values of functions by modifying them at runtime. To get knowledge of what we are supposed to do, it is advisable to first de compile the .apk file to gain understanding of the inner workings of the checks. So lets start with that first.
 
-##### De compiling the .apk file
+#### De compiling the .apk file
 
 To de compile the file first we copy the apk to a new folder. And change the extension to .zip from .apk. There should now be accessible .dex files after extracting the .zip file.
 
@@ -109,7 +112,7 @@ Now open jd-gui with (your version might differ):
 ```shell
 java -jar jd-gui-1.6.6.jar
 ``` 
-##### Frida exploit
+#### Frida exploit
 
 Now we can take a look at the source code of the application and see what we need to do to gain access to the application with rooted or emulated device.
 
@@ -182,7 +185,9 @@ Then we use the package name, which we want to spawn within the Android device. 
 After this is the scripts we use. These can depend on how many are used, for example we only need to use one, if we only want to bypass the root check. This could be because of the AndroidManifest.xml change, when the emulator check is not activated. Anyway, multiple can be used.
 Now we can use the application since we have defeated the checks.
 
-#### AndroidManifest.xml altering
+****
+
+### AndroidManifest.xml altering
 
 We can alter the AndroidManifest.xml file, by dissecting the original .apk file and changing the contents of the manifest. Then just repackage the apk and re-sign it before installing it on our device.
 
@@ -249,7 +254,9 @@ Then installing the new apk file to the device (if drag and drop install is not 
 adb install <file.apk>
 ```
 
-#### Drozer
+****
+
+### Drozer
 
 [Drozer](https://github.com/WithSecureLabs/drozer) is a tool formerly delevoped by F-Secure, that can be used for pentesting vulnerable android application. Drozer manipulates the activities that are inside the Android application. This can be used to bypass different checks or access methods that should not be accessed yet.
 
@@ -257,7 +264,9 @@ Drozer requires both android debug bridge and have a test device that is running
 
 After that you can use the drozer commands to see all the available options and scanning types you have. If the application has vulnerable activities, you can use them here.
 
-#### Flask session cookie forging
+****
+
+### Flask session cookie forging
 
 Our backend webserver Flask uses a weak key for signing the session cookie, which leads to possibility of decrypting the key to alter the session cookie, enabling user to compromise the API.
 
