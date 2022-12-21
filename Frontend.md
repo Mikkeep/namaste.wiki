@@ -1,3 +1,37 @@
+## Developing in frontend
+This section covers how to install and configure android studio to begin
+development in the frontend of the application.
+
+### Installation
+Windows
+1. Begin by downloading the latest version of android studio from
+   https://developer.android.com/studio
+2. Launch the .exe file and follow the installation wizard
+
+Mac
+1. Begin by downloading the latest version of android studio from
+   https://developer.android.com/studio
+2. Launch the android studio DMG file
+3. Drag and drop android studio into applications folder, launch it and follow the installation wizard
+
+Linux
+1. Unpack the .zip file to appropriate location such as /usr/local/
+2. Open terminal, navigate to android-studio/bin/ and execute studio.sh
+3. Follow the setup wizard
+
+### Starting development
+1. Launch Android Studio
+2. Make sure you have cloned the "Namaste" github repo
+3. In Android Studio click File -> Open... and navigate to the github repo
+3. Choose the "frontend" directory and open it
+4. In the device manager tab create a new device, we recommend creating a Pixel 3a API33
+   note: this is the emulator required for Android Studio it might take a couple GBs of space
+5. Select the newly created device in the upper right bar that displays available devices
+6. Click edit configurations next to the previous bar and choose "app"
+7. You may now use "run app"/ "play" button to start emulation and development
+
+
+
 ## Classes and their functionalities
 This section covers all the frontend classes that the application contains and how
 they are used.
